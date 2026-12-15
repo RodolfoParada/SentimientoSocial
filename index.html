@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Analiza el sentimiento de publicaciones de redes sociales: positivo, neutro o negativo, con gráficos, filtros y exportación a CSV.">
+  <title>Análisis de sentimiento en redes sociales</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <header class="cabecera">
+    <div class="contenedor cabecera__interior">
+      <a class="marca" href="#inicio">Sentimiento<span>Social</span></a>
+      <nav class="navegacion" aria-label="Principal">
+        <a href="#analizar">Analizar</a>
+        <a href="#resultados">Resultados</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="inicio" class="contenedor">
+    <section class="introduccion">
+      <h1>Análisis de sentimiento en redes sociales</h1>
+      <p>Pega publicaciones, comentarios o menciones y descubre si el tono es positivo, neutro o negativo.</p>
+    </section>
+
+    <section id="analizar" class="tarjeta" aria-labelledby="titulo-analizar">
+      <h2 id="titulo-analizar" class="tarjeta__titulo">Nuevo análisis</h2>
+      <form id="formulario-analisis" class="formulario">
+        <div class="campo">
+          <label for="plataforma">Red social</label>
+          <select id="plataforma" class="campo__control">
+            <option value="Twitter / X">Twitter / X</option>
+            <option value="Instagram">Instagram</option>
+            <option value="Facebook">Facebook</option>
+            <option value="TikTok">TikTok</option>
+            <option value="YouTube">YouTube</option>
+            <option value="Otra">Otra</option>
+          </select>
+        </div>
+
+        <div class="campo">
+          <label for="publicaciones">Publicaciones (una por línea)</label>
+          <textarea id="publicaciones" class="campo__control" rows="10" placeholder="Escribe o pega aquí las publicaciones, una en cada línea..."></textarea>
+          <p class="ayuda"><span id="contador-lineas">0</span> publicaciones detectadas</p>
+        </div>
+
+        <div class="acciones">
+          <button type="button" id="boton-ejemplo" class="boton boton--texto">Cargar ejemplo</button>
+          <button type="button" id="boton-importar" class="boton boton--secundario">Importar .txt, .csv o .json</button>
+          <input type="file" id="archivo" accept=".txt,.csv,.json,text/plain,text/csv,application/json" hidden>
+          <button type="button" id="boton-limpiar" class="boton boton--secundario">Limpiar</button>
+          <button type="submit" class="boton boton--primario">Analizar</button>
+        </div>
+      </form>
+    </section>
+
+    <section id="resultados" class="resultados" aria-labelledby="titulo-resultados">
+      <div class="resultados__cabecera">
+        <div>
+          <h2 id="titulo-resultados" class="seccion__titulo">Resultados</h2>
+          <p id="resumen-analisis" class="ayuda"></p>
+        </div>
+        <div class="resultados__acciones">
+          <button type="button" id="boton-guardar-campana" class="boton boton--secundario">Guardar campaña</button>
+          <button type="button" id="boton-exportar" class="boton boton--secundario">Exportar CSV</button>
+        </div>
+      </div>
+      <div id="contenedor-resultados"></div>
+    </section>
+
+    <section id="comparativa" class="resultados" aria-labelledby="titulo-comparativa">
+      <div class="resultados__cabecera">
+        <div>
+          <h2 id="titulo-comparativa" class="seccion__titulo">Comparativa de campañas</h2>
+          <p class="ayuda">Campañas guardadas en este navegador, de la más reciente a la más antigua.</p>
+        </div>
+        <button type="button" id="boton-borrar-campanas" class="boton boton--texto">Borrar historial</button>
+      </div>
+      <div id="contenedor-comparativa" class="tarjeta"></div>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <div class="contenedor">
+      <p>El análisis se realiza en tu navegador con un léxico en español. Ningún dato se envía a un servidor.</p>
+    </div>
+  </footer>
+
+  <div id="mensajes" class="mensajes" aria-live="polite"></div>
+
+  <script src="js/lexico.js"></script>
+  <script src="js/analizador.js"></script>
+  <script src="js/importador.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
